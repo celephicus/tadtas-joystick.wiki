@@ -1,0 +1,3 @@
+
+HX711 amplifiers are a 24 bit differential input ADC targetted specificlly at strain gauges, and requiring very few external components for a complete interface solution. They have a somewhat bizarre serial interface with a clock input and a serial data output, but where the precise number of clock pulses determines the gain and which of 2 sets of inputs are converted. The Arduino library at https://github.com/bogde/HX711.git has what is required. Note that this appears newer than the standard Arduino library of the same name so I'm including it locally in the project. Library management for Arduino is not great, but it works for basic uses.
+
