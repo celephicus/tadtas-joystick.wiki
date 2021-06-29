@@ -4,7 +4,7 @@ Simple answer: a sensor made of a resistance element so arranged that it is very
 
 A _strain gauge_ is a single element. They are usually used when combined in a Wheatstone bridge network and bonded to a mechanical member that takes the strain, so to speak. Then they are known as a _load cell_.
 
-As usual, apply my general purpose engineering design problem solving algorithm. Refer in the first instance to ![Wikipedia](https://en.wikipedia.org/wiki/Strain_gauge). Then find some Sparkfun and Adafruit tutorials, here's one from Sparkfun to get you started: https://learn.sparkfun.com/tutorials/getting-started-with-load-cells/all 
+As usual, apply my general purpose engineering design problem solving algorithm. Refer in the first instance to [Wikipedia](https://en.wikipedia.org/wiki/Strain_gauge). Then find some Sparkfun and Adafruit tutorials, here's one from Sparkfun to get you started: https://learn.sparkfun.com/tutorials/getting-started-with-load-cells/all 
 
 ## Interfacing
 The electrical outputs from these things are tiny, a few mV or so! So naturally you need a specialised interface. These days you can get dedicated chips that combine the bias voltage for the load cell, differential amplifier and ADC in a single chip, pretty cheaply when you think what you are getting. 
