@@ -1,10 +1,10 @@
 ## What is a strain gauge?
 
-Simple answer: a sensor made of a resistance element so arranged that it is very sensitive to the tiny deflections induced in something when it is under mechanical strain. Complex answer: something so fiendishly sensitive to just about anything it will drive you mad trying to extract useful information from it.
+Simple answer: a sensor made of a resistance element so arranged that it is very sensitive to the tiny deflections induced by mechanical strain. Complex answer: something so fiendishly sensitive to just about anything it will drive you mad trying to extract useful information from it.
 
 A _strain gauge_ is a single element. They are usually used when combined in a Wheatstone bridge network and bonded to a mechanical member that takes the strain, so to speak. Then they are known as a _load cell_.
 
-As usual, apply my general purpose engineering design problem solving algorithm. Refer in the first instance to [Wikipedia](https://en.wikipedia.org/wiki/Strain_gauge). Then find some Sparkfun and Adafruit tutorials, here's one from Sparkfun to get you started: https://learn.sparkfun.com/tutorials/getting-started-with-load-cells/all 
+To learn more, I applied my general purpose engineering design problem solving algorithm. Refer in the first instance to [Wikipedia](https://en.wikipedia.org/wiki/Strain_gauge). Then find some Sparkfun and Adafruit tutorials, here's one from [Sparkfun](https://learn.sparkfun.com/tutorials/getting-started-with-load-cells/all) to get you started.
 
 ## Interfacing
 The electrical outputs from these things are tiny, a few mV or so! So naturally you need a specialised interface. These days you can get dedicated chips that combine the bias voltage for the load cell, differential amplifier and ADC in a single chip, pretty cheaply when you think what you are getting. 
@@ -18,7 +18,14 @@ The interface to the controller is always serial, some variant of SPI or standar
 ### HX711 
 HX711 amplifiers are a 24 bit differential input ADC targeted specifically at strain gauges, and requiring very few external components for a complete interface solution. They have a somewhat bizarre serial interface with a clock input and a serial data output, but where the precise number of clock pulses determines the gain and which of 2 sets of inputs are converted. 
 
-There are many different Arduino libraries for this part, I'm not sure why something so simple has so many to choose from. The library at https://github.com/bogde/HX711.git has what is required. Note that this appears newer than the standard Arduino library of the same name so I'm including it locally in the project. 
+There are breakout boards readily obtainable for these parts, copied from the [Sparkfun design](https://www.sparkfun.com/products/13879). 
 
-Library management for Arduino is not great, but it works for basic uses.
+There are many different Arduino libraries for this part, I'm not sure why something so simple has so many to choose from.
+The [Arduino standard library](https://www.arduino.cc/reference/en/libraries/hx711-arduino-library/) from github user [bogde](https://github.com/bogde/HX711) is at version 0.7.4, and appears to be under active development, judging by the issue list. 
+Jon Oxer uses  [HX711_ADC by Olav Kallhovd](https://github.com/olkal/HX711_ADC.git) which has some elementary non-linear filtering to remove outlying values.
 
+There is also a library by [compugician](https://github.com/compugician/HX711-multi.git) forked from Bogde's that uses a common clock for all the amplifiers, which saves pins and also guarantees maximum throughput. It is very basic and does not offer scaling, but it does have a simple tare function. 
+
+### NAU7802
+These are similiar to the HX711 but are dual channel, so ideal for xy applications. Jon Oxer uses them in a version of his [Zerostick](https://github.com/SuperHouse/ZEROSTICK.git).
+ 
