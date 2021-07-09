@@ -26,6 +26,8 @@ Jon Oxer uses  [HX711_ADC by Olav Kallhovd](https://github.com/olkal/HX711_ADC.g
 
 There is also a library by [compugician](https://github.com/compugician/HX711-multi.git) forked from Bogde's that uses a common clock for all the amplifiers, which saves pins and also guarantees maximum throughput. It is very basic and does not offer scaling, but it does have a simple tare function. 
 
+This library looks like a go, it can sample all 3 channels simultaneously at about 92ms, and seems very reliable. I have changed the data pins to have an input pullup, since this means that they default to not ready if the module becomes disconnected. There should also be a timeout to catch if the module does not become ready within a few hundred ms. 
+
 ### NAU7802
 These are similiar to the HX711 but are dual channel, so ideal for xy applications. Jon Oxer uses them in a version of his [Zerostick](https://github.com/SuperHouse/ZEROSTICK.git).
  
